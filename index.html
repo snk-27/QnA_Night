@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Q&A Night</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <main id="login-view" class="login">
+    <form id="login-form" class="panel">
+      <h1>Q&A Night</h1>
+      <p class="muted">Log in with the username and password you were given.</p>
+      <label>Username
+        <input id="login-user" autocomplete="username" autocapitalize="none" autocorrect="off" required>
+      </label>
+      <label>Password
+        <input id="login-pass" type="password" autocomplete="current-password" required>
+      </label>
+      <button id="login-btn" class="btn" type="submit">Log in</button>
+    </form>
+  </main>
+
+  <!-- APP (shown after login) -->
+  <div id="app-view" hidden>
+    <header class="top">
+      <strong class="brand">Q&A Night</strong>
+      <span><span id="who" class="muted"></span> <button id="logout-btn" class="link" type="button">Log out</button></span>
+    </header>
+    <nav id="tabs"></nav>
+
+    <main class="wrap">
+      <!-- Tab: My questions (everyone) -->
+      <section id="tab-questions" hidden>
+        <h2>My questions</h2>
+        <p class="muted">Add anything you want to be asked. Only you can see this list.</p>
+        <div class="add">
+          <textarea id="q-text" maxlength="500" rows="2" placeholder="Type a question"></textarea>
+          <button id="q-add" class="btn" type="button">Add question</button>
+        </div>
+        <div id="q-list"></div>
+      </section>
+
+      <!-- Tab: Randomizer (everyone) -->
+      <section id="tab-random" hidden>
+        <p id="rz-count" class="muted center"></p>
+        <div id="rz-card" class="qcard"></div>
+        <div id="rz-actions" class="actions"></div>
+        <h3>Answer</h3>
+        <div id="rz-answered"></div>
+      </section>
+
+      <!-- Tab: Manage all (admin) -->
+      <section id="tab-manage" hidden>
+        <h2>Manage all questions</h2>
+        <div id="m-list"></div>
+      </section>
+
+      <!-- Tab: Users (admin) -->
+      <section id="tab-users" hidden>
+        <h2>Users</h2>
+        <div id="u-list"></div>
+        <p class="muted">To add a user, create the login in Supabase (Authentication, Users, Add user) and then add a row in the profiles table.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="popup">
+    <p id="popup-msg"></p>
+    <button id="popup-ok" class="btn" type="button">OK</button>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/randomizer.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
