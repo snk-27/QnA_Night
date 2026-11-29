@@ -2,13 +2,15 @@
 async function loadManage() {
   const { data, error } = await db
     .from("questions")
-    .select("id, text", "status")
-    .order("id", { ascending: true });   // no "who wrote it" column, on purpose
+    .select("id, text, status, pair_id")      
+    .order("pair_id", { ascending: true })    // night1 together, then night2
+    .order("id", { ascending: true });        // no "who wrote it" column, on purpose
   if (error) return showPopup(error.message);
 
   renderQuestionTable(document.getElementById("m-list"), data, {
     showId: true,
     showStatus: true,
+    groupBy: "pair_id",                       // tells the table to group rows
     canDelete: true,
     reload: loadManage,
   });

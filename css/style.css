@@ -84,7 +84,7 @@ nav button.active { color: var(--ink); font-weight: 600; border-top-color: var(-
 .add .btn { justify-self: start; }
 
 /* Table (becomes stacked cards on phones) */
-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+table { width: 100%; border-collapse: separate; border-spacing:0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;}
 th, td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; color: var(--muted); font-size: .9rem; }
 td.acts { white-space: nowrap; text-align: right; }
@@ -121,3 +121,11 @@ td textarea { min-height: 5rem; }
 dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); max-width: 320px; width: calc(100% - 2.5rem); padding: 1.5rem; text-align: center; }
 dialog::backdrop { background: rgba(0, 0, 0, .4); }
 dialog .btn { width: 100%; margin-top: .5rem; }
+
+/* Group header rows (night1, night2...) in Manage all */
+tr.group td { background: #e4e6e1; font-weight: 600; }
+
+@media (max-width: 699px) {
+  tr.group { background: none; border: 0; padding: 0; margin: 1.2rem 0 .4rem; }
+  tr.group td { background: none; padding: .2rem .3rem; }
+}

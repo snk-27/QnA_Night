@@ -39,27 +39,57 @@ function renderQuestionTable(box, rows, opts) {
     return;
   }
 
-  box.innerHTML =
-    "<table><thead><tr>" +
-    (opts.showId ? "<th>ID</th>" : "") +
-     "<th>Question</th>" +
-    (opts.showStatus ? "<th>Status</th>" : "") +   
-    "<th></th></tr></thead><tbody>" +
-    rows.map((r) =>
+  // Count questions per group, e.g. night1 = { total: 14, answered: 4 }
+  const counts = {};
+  if (opts.groupBy) {
+    rows.forEach((r) => {
+      const key = r[opts.groupBy];
+      if (!counts[key]) counts[key] = { total: 0, answered: 0 };
+      counts[key].total++;
+      if (r.status === "answered") counts[key].answered++;
+    });
+  }
+
+    // How many columns the table has (the group header row spans all of them)
+  const colCount = 2 + (opts.showId ? 1 : 0) + (opts.showStatus ? 1 : 0);
+
+  let lastGroup = null;   // remembers the previous row's pair, to know when a new group starts
+
+  const body = rows.map((r) => {
+    let html = "";
+
+    // When the pair changes, insert a header row like "night1 (14 questions, 4 answered)"
+    if (opts.groupBy && r[opts.groupBy] !== lastGroup) {
+      lastGroup = r[opts.groupBy];
+      const c = counts[lastGroup];
+      html += `<tr class="group"><td colspan="${colCount}">${esc(lastGroup)} ` +
+              `<span class="muted">(${c.total} questions, ${c.answered} answered)</span></td></tr>`;
+    }
+
+    const isAnswered = r.status === "answered";
+    html +=
       `<tr data-id="${r.id}">` +
       (opts.showId ? `<td data-label="ID">${r.id}</td>` : "") +
       `<td class="qtext">${esc(r.text)}</td>` +
-      (opts.showStatus                            
-        ? `<td data-label="Status">${r.status === "answered" ? '<span class="tick">&#10003;</span> Answered' : "Not answered"}</td>`
+      (opts.showStatus
+        ? `<td data-label="Status">${isAnswered ? '<span class="tick">&#10003;</span> Answered' : "Not answered"}</td>`
         : "") +
       `<td class="acts"><button class="link" data-act="edit">Edit</button>` +
-      (opts.showStatus                           
-        ? `<button class="link" data-act="status">${r.status === "answered" ? "Mark unanswered" : "Mark answered"}</button>`
+      (opts.showStatus
+        ? `<button class="link" data-act="status">${isAnswered ? "Mark as unanswered" : "Mark as answered"}</button>` // CHANGED: new wording
         : "") +
       (opts.canDelete ? `<button class="link danger" data-act="del">Delete</button>` : "") +
-      `</td></tr>`
-    ).join("") +
-    "</tbody></table>";
+      `</td></tr>`;
+    return html;
+  }).join("");
+
+  box.innerHTML =
+    `<table ><thead><tr>` +
+    (opts.showId ? "<th>ID</th>" : "") +
+     "<th>Question</th>" +
+    (opts.showStatus ? `<th style="width:125px">Status</th>` : "") +   
+    "<th>Actions</th>"+ 
+    "</tr></thead><tbody>" + body + "</tbody></table>";
 
   // One click listener for all buttons in the table.
   box.onclick = async (e) => {
@@ -87,6 +117,13 @@ function renderQuestionTable(box, rows, opts) {
       opts.reload();
     }
 
+    if (act === "status") {                        
+      const newStatus = row.status === "answered" ? "pending" : "answered";
+      const { error } = await db.rpc("set_question_status", { p_id: id, p_status: newStatus });
+      if (error) return showPopup(error.message);
+      opts.reload();
+    }
+
     if (act === "del") {
       if (!confirm("Delete question #" + id + "?")) return;
       const { error } = await db.from("questions").delete().eq("id", id);
@@ -94,11 +131,5 @@ function renderQuestionTable(box, rows, opts) {
       opts.reload();
     }
 
-    if (act === "status") {                        
-      const newStatus = row.status === "answered" ? "pending" : "answered";
-      const { error } = await db.rpc("set_question_status", { p_id: id, p_status: newStatus });
-      if (error) return showPopup(error.message);
-      opts.reload();
-    }
   };
 }
