@@ -91,7 +91,24 @@ async function loadAnswered() {
     box.innerHTML = '<p class="muted">Nothing answered yet.</p>';
     return;
   }
-  box.innerHTML = '<ul class="done">' +
-    data.map((r) => `<li><span class="tick" aria-label="answered">&#10003;</span><span>${esc(r.answered_text)}</span></li>`).join("") +
-    "</ul>";
+
+  // plain list
+  // box.innerHTML = '<ul class="done">' +
+  //   data.map((r) => `<li><span class="tick" aria-label="answered">&#10003;</span><span>${esc(r.answered_text)}</span></li>`).join("") +
+  //   "</ul>";
+  
+  box.innerHTML =
+  '<table class="tbl-answered"><thead><tr><th></th><th>Question</th><th>Answered at</th></tr></thead><tbody>' +
+  data.map((r) => {
+    // ADDED: turn the timestamp into something readable, e.g. "29 Nov, 9:42 pm"
+    const when = new Date(r.answered_time).toLocaleString([], {
+      day: "numeric", month: "short", hour: "numeric", minute: "2-digit",
+    });
+    return `<tr>` +
+      `<td class="tickcell"><span class="tick" aria-label="answered">&#10003;</span></td>` +
+      `<td>${esc(r.answered_text)}</td>` +
+      `<td class="when" data-label="Answered at">${when}</td>` +
+      `</tr>`;
+  }).join("") +
+  "</tbody></table>";
 }

@@ -72,7 +72,7 @@ function renderQuestionTable(box, rows, opts) {
       (opts.showId ? `<td data-label="ID">${r.id}</td>` : "") +
       `<td class="qtext">${esc(r.text)}</td>` +
       (opts.showStatus
-        ? `<td data-label="Status">${isAnswered ? '<span class="tick">&#10003;</span> Answered' : "Not answered"}</td>`
+        ? `<td data-label="Status">${isAnswered ? '<span class="pill ok">&#10003; Answered</span>' : '<span class="pill">Not answered</span>'}</td>`
         : "") +
       `<td class="acts"><button class="link" data-act="edit">Edit</button>` +
       (opts.showStatus
