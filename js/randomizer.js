@@ -38,18 +38,18 @@ function renderGame(s) {
     if (cur) {
       card.innerHTML = `<p class="q reveal">${esc(cur.text)}</p>`;
       actions.innerHTML =
-        '<button id="rz-answer" class="btn ok">Answered</button>' +
-        '<button id="rz-pass" class="btn ghost">Pass</button>';
+        '<button id="rz-answer" class="btn ok">Answer?</button>' +
+        '<button id="rz-pass" class="btn ghost">Pass?</button>';
       document.getElementById("rz-answer").onclick = () => rzAction("answer_question");
       document.getElementById("rz-pass").onclick = () => rzAction("pass_question");
     } else if (s.total < 3) {
-      card.innerHTML = `<p class="hint">You need at least 3 questions between you to start. There are ${s.total} so far.</p>`;
+      card.innerHTML = `<p class="hint">You need at least 3 questions before you can start. There are ${s.total} so far.</p>`;
       actions.innerHTML = '<button class="btn" disabled>Randomize</button>';
     } else if (left === 0) {
-      card.innerHTML = '<p class="q">All questions answered.</p>';
+      card.innerHTML = '<p class="q">All questions answered!</p>';
       actions.innerHTML = "";
     } else {
-      card.innerHTML = '<p class="hint">Ready when you both are.</p>';
+      card.innerHTML = '<p class="hint">No questions to display yet!</p>';
       actions.innerHTML = '<button id="rz-draw" class="btn">Randomize</button>';
       document.getElementById("rz-draw").onclick = drawQuestion;
     }

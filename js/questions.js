@@ -35,7 +35,7 @@ document.getElementById("q-add").onclick = addQuestion;
 // opts: { showId, canDelete, reload }
 function renderQuestionTable(box, rows, opts) {
   if (!rows.length) {
-    box.innerHTML = '<p class="muted">No questions yet.</p>';
+    box.innerHTML = '<p class="muted">No questions added yet. </p>';
     return;
   }
 
